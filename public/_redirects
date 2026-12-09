@@ -1,0 +1,4 @@
+# Keep the public legal URLs stable while versioned drafts can be replaced by reviewed editions.
+/legal/terms/ /legal/terms/v1/ 301
+/legal/privacy/ /legal/privacy/v1/ 301
+/legal/customer-oncall/ /legal/customer-oncall/v1/ 301

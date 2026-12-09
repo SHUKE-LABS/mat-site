@@ -1,0 +1,54 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import {
+  LEGAL_DRAFT_NOTICE,
+  LEGAL_EFFECTIVE_DATE,
+  LEGAL_EFFECTIVE_DATE_LABEL,
+} from '../config/legal';
+
+interface Props {
+  title: string;
+  description: string;
+  versionId: string;
+}
+
+const { title, description, versionId } = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+  <Nav />
+  <main class="flex-1">
+    <article class="mx-auto max-w-3xl px-6 py-14">
+      <header class="border-b border-line pb-8">
+        <p class="text-sm font-semibold uppercase tracking-wider text-accent">Legal</p>
+        <h1 class="mt-3 text-4xl font-bold tracking-tight text-ink">{title}</h1>
+        <p class="mt-4 text-muted">SHUKE LABS LTD · New Zealand</p>
+        <dl class="mt-6 grid gap-4 text-sm sm:grid-cols-2">
+          <div>
+            <dt class="font-semibold text-ink">Version ID</dt>
+            <dd class="mt-1 font-mono text-muted">{versionId}</dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-ink">Effective date</dt>
+            <dd class="mt-1 text-muted">
+              <time datetime={LEGAL_EFFECTIVE_DATE}>{LEGAL_EFFECTIVE_DATE_LABEL}</time>
+            </dd>
+          </div>
+        </dl>
+        <p
+          class="mt-6 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-950"
+          role="note"
+        >
+          {LEGAL_DRAFT_NOTICE}
+        </p>
+      </header>
+
+      <div class="mt-10 space-y-10 text-base leading-7 text-muted">
+        <slot />
+      </div>
+    </article>
+  </main>
+  <Footer />
+</BaseLayout>
