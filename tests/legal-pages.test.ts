@@ -79,6 +79,10 @@ describe('legal pages', () => {
     expect(terms).toContain('$49 per month');
     expect(terms).toContain('$490 per year');
     expect(terms).toContain('BYOK');
+    expect(terms).toContain('sole trader');
+    expect(terms).toContain('USD');
+    expect(terms).toContain('acceptance timestamp');
+    expect(terms).toContain('href="/legal/privacy/v1/"');
 
     const privacy = readBuiltPage('legal/privacy/v1');
     for (const item of [
@@ -93,11 +97,20 @@ describe('legal pages', () => {
     for (const processor of ['GitHub', 'Polar', 'Lemon Squeezy', 'AWS', 'Cloudflare', 'Telegram']) {
       expect(privacy).toContain(processor);
     }
-    expect((privacy.match(/Lawful\s+basis:/g) ?? []).length).toBe(5);
+    expect((privacy.match(/Lawful\s+basis:/g) ?? []).length).toBe(7);
     expect(privacy).toContain('International transfers');
     expect(privacy).toContain('ap-southeast-2');
     expect(privacy).toContain('US processors');
     expect(privacy).toContain('New Zealand Privacy Act 2020');
     expect(privacy).toContain('support@shukelabs.com');
+    expect(privacy).toContain('privacy breach');
+    expect(privacy).toContain('20 working days');
+    expect(privacy).toContain('UK Information');
+
+    const addendum = readBuiltPage('legal/customer-oncall/v1');
+    expect(addendum).toContain('prices in section 5 are indicative');
+    expect(addendum).toContain('USD $39 per month');
+    expect(addendum).toContain('href="/legal/terms/v1/"');
+    expect(addendum).toContain('href="/legal/privacy/v1/"');
   });
 });

@@ -3,6 +3,8 @@ import LegalLayout from '../../../../layouts/LegalLayout.astro';
 import { LEGAL_DOCUMENTS } from '../../../../config/legal';
 
 const { versionId } = LEGAL_DOCUMENTS.customerOncall;
+const { versionId: termsVersionId } = LEGAL_DOCUMENTS.terms;
+const { versionId: privacyVersionId } = LEGAL_DOCUMENTS.privacy;
 ---
 
 <LegalLayout
@@ -13,10 +15,12 @@ const { versionId } = LEGAL_DOCUMENTS.customerOncall;
   <section>
     <p>
       This Customer oncall addendum (the <strong class="font-semibold text-ink">Addendum</strong>)
-      supplements the latest <a class="text-accent underline" href="/legal/terms/">Terms of
-      Service</a> for the optional Customer oncall add-on. If the Addendum conflicts with the
-      Terms about this add-on, this Addendum controls. The add-on is not offered for paid
-      production use until the separate legal review of this draft is complete.
+      supplements <a class="text-accent underline" href="/legal/terms/v1/">Terms of Service
+      version {termsVersionId}</a> for the optional Customer oncall add-on. If the Addendum
+      conflicts with that version of the Terms about this add-on, this Addendum controls. In this
+      Addendum, Customer, mat-control, and customer VM have the meanings given in those Terms. The
+      add-on is not offered for paid production use until the separate legal review of this draft
+      is complete; the prices in section 5 are indicative until that gate is cleared.
     </p>
   </section>
 
@@ -38,7 +42,8 @@ const { versionId } = LEGAL_DOCUMENTS.customerOncall;
       provider that the customer makes available there. Model calls are BYOK-only: the customer's
       provider account supplies the model access and bears the provider's token charges. SHUKE
       LABS platform oncall can see platform telemetry needed to operate the service, but never
-      repository content through mat-control.
+      receives repository content as platform telemetry through mat-control. A diagnostic bundle
+      that the Customer chooses to send may contain repository-related material.
     </p>
   </section>
 
@@ -60,18 +65,20 @@ const { versionId } = LEGAL_DOCUMENTS.customerOncall;
       Runtime logs and detailed working state are kept on the customer's VM under the customer's
       retention and access controls. The control plane stores platform-signal metadata such as VM
       identity, job state, timestamps, health, and error categories; it does not store repository
-      content. A diagnostic bundle that the customer sends for support is retained for up to 30
-      days and then deleted, subject to legal or security retention requirements. The customer is
-      responsible for the retention and disclosure of logs that remain on its VM or are sent to its
-      model provider.
+      content as platform state. A diagnostic bundle that the Customer sends for support may
+      contain what the Customer includes, is retained for up to 30 days and then deleted, subject
+      to legal or security retention requirements. The Customer must export any VM logs or working
+      state it needs before access ends; SHUKE LABS does not promise to recover or retain that VM
+      data after deprovisioning. The Customer remains responsible for the retention and disclosure
+      of logs that remain on its VM or are sent to its model provider.
     </p>
   </section>
 
   <section>
     <h2 class="text-2xl font-bold text-ink">5. Fees, renewal, refunds, base subscription, and lapse</h2>
     <p class="mt-3">
-      Customer oncall is a separate flat add-on subscription priced at
-      <strong class="font-semibold text-ink">$39 per month</strong> or
+      If offered after the legal-review gate, Customer oncall is a separate flat add-on
+      subscription planned at <strong class="font-semibold text-ink">USD $39 per month</strong> or
       <strong class="font-semibold text-ink">$390 per year</strong>. An active base subscription
       is required. The add-on renews on the selected monthly or yearly period until cancelled, and
       refunds are handled under the applicable Polar checkout terms and any refund right that
@@ -118,10 +125,12 @@ const { versionId } = LEGAL_DOCUMENTS.customerOncall;
   <section>
     <h2 class="text-2xl font-bold text-ink">8. Related documents</h2>
     <p class="mt-3">
-      The latest <a class="text-accent underline" href="/legal/terms/">Terms of Service</a> and
-      <a class="text-accent underline" href="/legal/privacy/">Privacy Policy</a> apply alongside
-      this Addendum. The draft notice above remains in force until the legal review gate is cleared
-      and a reviewed version is published.
+      <a class="text-accent underline" href="/legal/terms/v1/">Terms of Service version
+      {termsVersionId}</a> and
+      <a class="text-accent underline" href="/legal/privacy/v1/">Privacy Policy version
+      {privacyVersionId}</a> apply alongside this Addendum. A later version must be separately
+      identified and accepted under section 7. The draft notice above remains in force until the
+      legal review gate is cleared and a reviewed version is published.
     </p>
   </section>
 </LegalLayout>

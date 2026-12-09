@@ -15,19 +15,37 @@ const { versionId } = LEGAL_DOCUMENTS.privacy;
     <p>
       This Privacy Policy explains how <strong class="font-semibold text-ink">SHUKE LABS
       LTD</strong>, New Zealand, handles personal information for My AI Team Cloud (the
-      <strong class="font-semibold text-ink">Service</strong>). It is written to the standard of
-      the EU General Data Protection Regulation and UK GDPR, and is intended to describe the
-      protections and rights relevant under the New Zealand Privacy Act 2020 as well. The Service
-      is sold worldwide to business customers and professional developers, not consumers.
+      <strong class="font-semibold text-ink">Service</strong>). SHUKE LABS is the controller for
+      the personal information it decides how to process for the Service. Our privacy contact
+      address is
+      <a class="text-accent underline" href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>; write
+      to that address for current postal service details for SHUKE LABS LTD, New Zealand. It is
+      written to the standard of the EU General Data Protection Regulation and UK GDPR, and is
+      intended to describe the protections and rights relevant under the New Zealand Privacy Act 2020
+      as well. The Service is sold worldwide to business customers and professional
+      developers, not consumers.
+    </p>
+    <p class="mt-3">
+      In this Policy, <strong class="font-semibold text-ink">Customer</strong> means the business
+      entity or sole trader using the Service, <strong class="font-semibold text-ink">mat-control</strong>
+      means the Service's control plane, and <strong class="font-semibold text-ink">customer
+      VM</strong> means the runtime virtual machine made available by the Customer. We obtain the
+      GitHub login from GitHub, subscription and billing identifiers from Polar or Lemon Squeezy,
+      runtime signals from the Service, and support material from the Customer. GitHub login and
+      subscription information are needed to create, secure, bill, and operate an account; if they
+      are not provided, we cannot provide the corresponding Service. Diagnostic bundles and a
+      Telegram integration are optional.
     </p>
   </section>
 
   <section>
     <h2 class="text-2xl font-bold text-ink">1. What mat-control stores</h2>
     <p class="mt-3">
-      The control plane, mat-control, is deliberately limited. It does not store repository
-      content. For each category below, the stated lawful basis is the basis we rely on for that
-      processing under the GDPR / UK GDPR standard.
+      The control plane, mat-control, is deliberately limited and does not ordinarily store
+      repository content as platform state. A diagnostic bundle is different: a Customer chooses
+      what to send and it may contain logs, paths, excerpts, or other repository-related material.
+      For each category below, the stated lawful basis is the basis we rely on for that processing
+      under the GDPR / UK GDPR standard.
     </p>
 
     <div class="mt-6 space-y-6">
@@ -45,9 +63,20 @@ const { versionId } = LEGAL_DOCUMENTS.privacy;
         <h3 class="text-lg font-semibold text-ink">Subscription and entitlement state</h3>
         <p class="mt-2">
           We store whether the account has an active base subscription or add-on entitlement and
-          the related provider identifiers needed to grant or remove access. <strong class="font-semibold text-ink">Lawful
-          basis:</strong> contractual necessity for billing, access control, and support, together
-          with a legal obligation where financial records must be kept.
+          the related provider identifiers and billing contact details needed to grant or remove
+          access. <strong class="font-semibold text-ink">Lawful basis:</strong> contractual
+          necessity for billing, access control, and support, together with a legal obligation
+          where financial records must be kept.
+        </p>
+      </section>
+
+      <section>
+        <h3 class="text-lg font-semibold text-ink">Billing contact and payment records</h3>
+        <p class="mt-2">
+          Polar or Lemon Squeezy may provide transaction identifiers, billing contact details, and
+          payment status for the transaction they handle. <strong class="font-semibold text-ink">Lawful
+          basis:</strong> contractual necessity for the transaction and a legal obligation where
+          financial records must be retained.
         </p>
       </section>
 
@@ -64,11 +93,21 @@ const { versionId } = LEGAL_DOCUMENTS.privacy;
       <section>
         <h3 class="text-lg font-semibold text-ink">User-sent diagnostic bundles</h3>
         <p class="mt-2">
-          If a customer sends a diagnostic bundle to request troubleshooting, we keep it for up to
+          If a Customer sends a diagnostic bundle to request troubleshooting, we keep it for up to
           30 days and then delete it, unless a shorter deletion is requested or a security or legal
           need requires otherwise. <strong class="font-semibold text-ink">Lawful basis:</strong>
-          contractual necessity for the support the customer requested; where a customer
-          voluntarily sends optional material, consent may also apply.
+          contractual necessity for the support the Customer requested. We do not rely on consent
+          unless we separately ask for and record it.
+        </p>
+      </section>
+
+      <section>
+        <h3 class="text-lg font-semibold text-ink">Support correspondence</h3>
+        <p class="mt-2">
+          We receive the messages, contact details, and attachments that a Customer sends to
+          support, including a request to investigate a diagnostic bundle. <strong class="font-semibold text-ink">Lawful
+          basis:</strong> contractual necessity for requested support and legitimate interests in
+          investigating security or service incidents.
         </p>
       </section>
 
@@ -76,9 +115,10 @@ const { versionId } = LEGAL_DOCUMENTS.privacy;
         <h3 class="text-lg font-semibold text-ink">Platform-signal metadata</h3>
         <p class="mt-2">
           We store operational signals such as runtime health, job state, timestamps, and error
-          categories. These signals contain no repository content. <strong class="font-semibold text-ink">Lawful
+          categories. These signals are designed not to contain repository content; a
+          Customer-sent diagnostic bundle is handled separately above. <strong class="font-semibold text-ink">Lawful
           basis:</strong> legitimate interests in keeping the Service secure, reliable, and
-          supportable, balanced against the customer's rights; contractual necessity also applies
+          supportable, balanced against the Customer's rights; contractual necessity also applies
           where a signal is needed to deliver the Service.
         </p>
       </section>
@@ -93,23 +133,25 @@ const { versionId } = LEGAL_DOCUMENTS.privacy;
       them to a provider or to SHUKE LABS for support. The customer's selected model provider may
       process model requests according to the customer's provider account and terms. SHUKE LABS's
       platform oncall receives platform telemetry only; it does not receive repository content
-      through mat-control.
+      through mat-control. A diagnostic bundle is an exception to that general description because
+      the Customer chooses what it contains.
     </p>
   </section>
 
   <section>
-    <h2 class="text-2xl font-bold text-ink">3. Processors and service providers</h2>
+    <h2 class="text-2xl font-bold text-ink">3. Service providers and other recipients</h2>
     <p class="mt-3">
-      We use the following providers for the purposes shown. They process information only as
-      needed for the Service, payment, hosting, security, or a customer-requested integration.
+      We use the following providers or recipients for the purposes shown. This list describes who
+      may receive information and why; a provider's legal role can differ by data type and service,
+      and the applicable contract or data-processing terms determine that role.
     </p>
     <ul class="mt-4 list-disc space-y-2 pl-6">
-      <li><strong class="font-semibold text-ink">GitHub:</strong> login, account identity, and repository access that the customer authorises.</li>
-      <li><strong class="font-semibold text-ink">Polar:</strong> merchant-of-record payment processing and subscription/entitlement events.</li>
-      <li><strong class="font-semibold text-ink">Lemon Squeezy:</strong> existing payment records during its wind-down period, where applicable.</li>
-      <li><strong class="font-semibold text-ink">The cloud host:</strong> hosting the Service and customer runtime infrastructure, including AWS in ap-southeast-2.</li>
-      <li><strong class="font-semibold text-ink">Cloudflare:</strong> hosting, CDN delivery, edge security, and Pages/Functions operation for mat-site.</li>
-      <li><strong class="font-semibold text-ink">Telegram:</strong> only when the customer configures Telegram as an integration; Telegram then processes the messages and account data governed by its own terms.</li>
+      <li><strong class="font-semibold text-ink">GitHub:</strong> login, account identity, and repository access that the Customer authorises through GitHub.</li>
+      <li><strong class="font-semibold text-ink">Polar:</strong> merchant-of-record payment processing and subscription/entitlement events for the hosted Service.</li>
+      <li><strong class="font-semibold text-ink">Lemon Squeezy:</strong> payment records for the separate one-copy My AI Team purchase and any legacy mat-cloud transaction during its wind-down period, where applicable.</li>
+      <li><strong class="font-semibold text-ink">AWS:</strong> cloud hosting for the Service and customer runtime infrastructure, including customer VMs in <strong class="font-semibold text-ink">ap-southeast-2</strong> (Sydney).</li>
+      <li><strong class="font-semibold text-ink">Cloudflare:</strong> CDN delivery, edge security, and Pages/Functions operation for mat-site; Cloudflare may process standard request and security data under its own privacy practices.</li>
+      <li><strong class="font-semibold text-ink">Telegram:</strong> only when the Customer configures Telegram as an integration; Telegram then processes the messages and account data governed by its own terms.</li>
     </ul>
   </section>
 
@@ -136,6 +178,15 @@ const { versionId } = LEGAL_DOCUMENTS.privacy;
       access controls, authenticated service boundaries, and operational safeguards appropriate to
       the information, but no internet service can guarantee absolute security.
     </p>
+    <p class="mt-3">
+      If we become aware of a privacy breach, we assess it and notify the New Zealand Privacy
+      Commissioner and affected individuals when notification is required by the New Zealand Privacy
+      Act 2020.
+      Where SHUKE LABS processes Customer-controlled personal information as a processor, we also
+      notify the relevant Customer without undue delay as required by the applicable law and data
+      processing terms. Customer notification timing and cooperation details may be set out in a
+      separate data-processing agreement.
+    </p>
   </section>
 
   <section>
@@ -143,8 +194,13 @@ const { versionId } = LEGAL_DOCUMENTS.privacy;
     <p class="mt-3">
       Subject to applicable limits, you may ask us to access, correct, delete, restrict, or export
       personal information, object to processing based on legitimate interests, and withdraw
-      consent where consent is the basis. You may also complain to the New Zealand Privacy
-      Commissioner or to an EU/UK supervisory authority. Send a request to
+      consent where consent is the basis. Data portability applies only where the GDPR / UK GDPR
+      conditions for that right are met. We generally respond to a GDPR or UK GDPR request within
+      one month and to a New Zealand access or correction request within 20 working days, subject
+      to lawful extensions and limits. We do not make solely automated decisions about a Customer
+      that produce legal or similarly significant effects through mat-control. You may also
+      complain to the Office of the New Zealand Privacy Commissioner, the UK Information
+      Commissioner's Office (ICO), or the relevant EU supervisory authority. Send a request to
       <a class="text-accent underline" href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> and
       identify the account and right you are exercising. We may verify the request and may need to
       retain information required by law or for security.
