@@ -1,0 +1,162 @@
+---
+import LegalLayout from '../../../../layouts/LegalLayout.astro';
+import { LEGAL_DOCUMENTS } from '../../../../config/legal';
+import { SUPPORT_EMAIL } from '../../../../config/pricing';
+
+const { versionId } = LEGAL_DOCUMENTS.privacy;
+---
+
+<LegalLayout
+  title="Privacy Policy"
+  description="Draft v1 Privacy Policy for My AI Team Cloud."
+  versionId={versionId}
+>
+  <section>
+    <p>
+      This Privacy Policy explains how <strong class="font-semibold text-ink">SHUKE LABS
+      LTD</strong>, New Zealand, handles personal information for My AI Team Cloud (the
+      <strong class="font-semibold text-ink">Service</strong>). It is written to the standard of
+      the EU General Data Protection Regulation and UK GDPR, and is intended to describe the
+      protections and rights relevant under the New Zealand Privacy Act 2020 as well. The Service
+      is sold worldwide to business customers and professional developers, not consumers.
+    </p>
+  </section>
+
+  <section>
+    <h2 class="text-2xl font-bold text-ink">1. What mat-control stores</h2>
+    <p class="mt-3">
+      The control plane, mat-control, is deliberately limited. It does not store repository
+      content. For each category below, the stated lawful basis is the basis we rely on for that
+      processing under the GDPR / UK GDPR standard.
+    </p>
+
+    <div class="mt-6 space-y-6">
+      <section>
+        <h3 class="text-lg font-semibold text-ink">GitHub login</h3>
+        <p class="mt-2">
+          We store the GitHub login identifier used to authenticate the account and associate it
+          with the customer's subscription and runtime. <strong class="font-semibold text-ink">Lawful
+          basis:</strong> contractual necessity, because the identifier is needed to create and
+          secure the account and provide the Service.
+        </p>
+      </section>
+
+      <section>
+        <h3 class="text-lg font-semibold text-ink">Subscription and entitlement state</h3>
+        <p class="mt-2">
+          We store whether the account has an active base subscription or add-on entitlement and
+          the related provider identifiers needed to grant or remove access. <strong class="font-semibold text-ink">Lawful
+          basis:</strong> contractual necessity for billing, access control, and support, together
+          with a legal obligation where financial records must be kept.
+        </p>
+      </section>
+
+      <section>
+        <h3 class="text-lg font-semibold text-ink">VM identity</h3>
+        <p class="mt-2">
+          We store the identity of the customer's runtime VM so the control plane can authenticate
+          that runtime, issue the right entitlement state, and protect the platform. <strong class="font-semibold text-ink">Lawful
+          basis:</strong> contractual necessity, with legitimate interests in service security and
+          abuse prevention.
+        </p>
+      </section>
+
+      <section>
+        <h3 class="text-lg font-semibold text-ink">User-sent diagnostic bundles</h3>
+        <p class="mt-2">
+          If a customer sends a diagnostic bundle to request troubleshooting, we keep it for up to
+          30 days and then delete it, unless a shorter deletion is requested or a security or legal
+          need requires otherwise. <strong class="font-semibold text-ink">Lawful basis:</strong>
+          contractual necessity for the support the customer requested; where a customer
+          voluntarily sends optional material, consent may also apply.
+        </p>
+      </section>
+
+      <section>
+        <h3 class="text-lg font-semibold text-ink">Platform-signal metadata</h3>
+        <p class="mt-2">
+          We store operational signals such as runtime health, job state, timestamps, and error
+          categories. These signals contain no repository content. <strong class="font-semibold text-ink">Lawful
+          basis:</strong> legitimate interests in keeping the Service secure, reliable, and
+          supportable, balanced against the customer's rights; contractual necessity also applies
+          where a signal is needed to deliver the Service.
+        </p>
+      </section>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="text-2xl font-bold text-ink">2. What stays on the customer's VM</h2>
+    <p class="mt-3">
+      Repository content, working files, credentials, customer instructions, and the runtime's
+      model requests and responses stay on the customer's VM unless the customer separately sends
+      them to a provider or to SHUKE LABS for support. The customer's selected model provider may
+      process model requests according to the customer's provider account and terms. SHUKE LABS's
+      platform oncall receives platform telemetry only; it does not receive repository content
+      through mat-control.
+    </p>
+  </section>
+
+  <section>
+    <h2 class="text-2xl font-bold text-ink">3. Processors and service providers</h2>
+    <p class="mt-3">
+      We use the following providers for the purposes shown. They process information only as
+      needed for the Service, payment, hosting, security, or a customer-requested integration.
+    </p>
+    <ul class="mt-4 list-disc space-y-2 pl-6">
+      <li><strong class="font-semibold text-ink">GitHub:</strong> login, account identity, and repository access that the customer authorises.</li>
+      <li><strong class="font-semibold text-ink">Polar:</strong> merchant-of-record payment processing and subscription/entitlement events.</li>
+      <li><strong class="font-semibold text-ink">Lemon Squeezy:</strong> existing payment records during its wind-down period, where applicable.</li>
+      <li><strong class="font-semibold text-ink">The cloud host:</strong> hosting the Service and customer runtime infrastructure, including AWS in ap-southeast-2.</li>
+      <li><strong class="font-semibold text-ink">Cloudflare:</strong> hosting, CDN delivery, edge security, and Pages/Functions operation for mat-site.</li>
+      <li><strong class="font-semibold text-ink">Telegram:</strong> only when the customer configures Telegram as an integration; Telegram then processes the messages and account data governed by its own terms.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="text-2xl font-bold text-ink">4. International transfers</h2>
+    <p class="mt-3">
+      SHUKE LABS is established in New Zealand. New Zealand holds an EU adequacy decision, which
+      supports transfers from the European Economic Area to New Zealand. Customer VMs run in AWS
+      <strong class="font-semibold text-ink">ap-southeast-2</strong> (Sydney). Some processors,
+      including US processors, may process information in the United States or another country.
+      Where an adequacy decision does not apply, we use appropriate safeguards such as the
+      processor's standard contractual clauses or equivalent transfer mechanism, and assess the
+      transfer as required by applicable law.
+    </p>
+  </section>
+
+  <section>
+    <h2 class="text-2xl font-bold text-ink">5. Retention and security</h2>
+    <p class="mt-3">
+      We retain account, entitlement, and VM identity data while the account or legal relationship
+      exists and for as long as needed for security, support, accounting, and legal obligations.
+      Diagnostic bundles are kept for 30 days unless a documented exception applies. Platform
+      signals are retained only as long as needed for reliability, security, and support. We use
+      access controls, authenticated service boundaries, and operational safeguards appropriate to
+      the information, but no internet service can guarantee absolute security.
+    </p>
+  </section>
+
+  <section>
+    <h2 class="text-2xl font-bold text-ink">6. Your rights and contact</h2>
+    <p class="mt-3">
+      Subject to applicable limits, you may ask us to access, correct, delete, restrict, or export
+      personal information, object to processing based on legitimate interests, and withdraw
+      consent where consent is the basis. You may also complain to the New Zealand Privacy
+      Commissioner or to an EU/UK supervisory authority. Send a request to
+      <a class="text-accent underline" href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> and
+      identify the account and right you are exercising. We may verify the request and may need to
+      retain information required by law or for security.
+    </p>
+  </section>
+
+  <section>
+    <h2 class="text-2xl font-bold text-ink">7. Changes and version</h2>
+    <p class="mt-3">
+      We may publish a new version of this Privacy Policy at a new versioned URL and will identify
+      the new version and effective date. The latest alias links to the current published version;
+      this page remains the draft identified as <strong class="font-semibold text-ink">{versionId}</strong>.
+    </p>
+  </section>
+</LegalLayout>

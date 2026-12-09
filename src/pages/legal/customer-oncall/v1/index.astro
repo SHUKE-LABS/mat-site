@@ -1,0 +1,127 @@
+---
+import LegalLayout from '../../../../layouts/LegalLayout.astro';
+import { LEGAL_DOCUMENTS } from '../../../../config/legal';
+
+const { versionId } = LEGAL_DOCUMENTS.customerOncall;
+---
+
+<LegalLayout
+  title="Customer oncall addendum"
+  description="Draft v1 Customer oncall addendum for My AI Team Cloud."
+  versionId={versionId}
+>
+  <section>
+    <p>
+      This Customer oncall addendum (the <strong class="font-semibold text-ink">Addendum</strong>)
+      supplements the latest <a class="text-accent underline" href="/legal/terms/">Terms of
+      Service</a> for the optional Customer oncall add-on. If the Addendum conflicts with the
+      Terms about this add-on, this Addendum controls. The add-on is not offered for paid
+      production use until the separate legal review of this draft is complete.
+    </p>
+  </section>
+
+  <section>
+    <h2 class="text-2xl font-bold text-ink">1. Agency, delegation, and customer responsibility</h2>
+    <p class="mt-3">
+      The Customer oncall agent acts on the customer's behalf, and only within the delegation the
+      customer selects. The agent's decisions, merges, and replies are the customer's decisions,
+      merges, and replies. The customer is responsible for the delegation, repositories,
+      credentials, model provider, and outcomes of those actions. No SHUKE LABS human reviews or
+      approves the agent's decisions, merges, or replies.
+    </p>
+  </section>
+
+  <section>
+    <h2 class="text-2xl font-bold text-ink">2. Runtime, repositories, credentials, and platform visibility</h2>
+    <p class="mt-3">
+      The add-on runs only on the customer's VM. It uses the repositories, credentials, and model
+      provider that the customer makes available there. Model calls are BYOK-only: the customer's
+      provider account supplies the model access and bears the provider's token charges. SHUKE
+      LABS platform oncall can see platform telemetry needed to operate the service, but never
+      repository content through mat-control.
+    </p>
+  </section>
+
+  <section>
+    <h2 class="text-2xl font-bold text-ink">3. Activation, delegation changes, and in-flight escalations</h2>
+    <p class="mt-3">
+      Customer oncall is off by default. The customer may narrow its delegation or turn it off at
+      any time through the supported control. Turning it off or narrowing it stops new escalations
+      from being accepted immediately. An in-flight escalation is asked to stop at the next safe
+      cancellation point; if the current atomic operation cannot safely be cancelled, it may finish
+      that operation but must not start another escalation under the old delegation. Any decision,
+      merge, or reply already made remains the customer's responsibility.
+    </p>
+  </section>
+
+  <section>
+    <h2 class="text-2xl font-bold text-ink">4. Logs, telemetry, and retention</h2>
+    <p class="mt-3">
+      Runtime logs and detailed working state are kept on the customer's VM under the customer's
+      retention and access controls. The control plane stores platform-signal metadata such as VM
+      identity, job state, timestamps, health, and error categories; it does not store repository
+      content. A diagnostic bundle that the customer sends for support is retained for up to 30
+      days and then deleted, subject to legal or security retention requirements. The customer is
+      responsible for the retention and disclosure of logs that remain on its VM or are sent to its
+      model provider.
+    </p>
+  </section>
+
+  <section>
+    <h2 class="text-2xl font-bold text-ink">5. Fees, renewal, refunds, base subscription, and lapse</h2>
+    <p class="mt-3">
+      Customer oncall is a separate flat add-on subscription priced at
+      <strong class="font-semibold text-ink">$39 per month</strong> or
+      <strong class="font-semibold text-ink">$390 per year</strong>. An active base subscription
+      is required. The add-on renews on the selected monthly or yearly period until cancelled, and
+      refunds are handled under the applicable Polar checkout terms and any refund right that
+      cannot legally be excluded. The add-on uses BYOK-only model calls; it does not use a SHUKE
+      LABS platform model pool.
+    </p>
+    <p class="mt-3">
+      If the base subscription lapses or ends, the add-on cannot remain enabled: it is disabled
+      when the base entitlement is no longer active, subject to any short entitlement grace state
+      shown in the account. A lapsed base subscription does not create a separate right to a
+      refund of the add-on unless the checkout terms or applicable law provide one.
+    </p>
+  </section>
+
+  <section>
+    <h2 class="text-2xl font-bold text-ink">6. Liability and warranty for autonomous actions</h2>
+    <p class="mt-3">
+      Customer oncall is an autonomous system and may make errors, take an action the customer did
+      not expect, or produce an incomplete or incorrect response. It is provided “as is” and “as
+      available”, without a promise that its actions or outputs are accurate, safe, uninterrupted,
+      or fit for a particular purpose. The customer must choose an appropriate delegation, maintain
+      backups and permissions, and review the risks of allowing an agent to act.
+    </p>
+    <p class="mt-3">
+      To the maximum extent permitted by law, SHUKE LABS is not liable for indirect, special,
+      incidental, consequential, or lost-profit loss arising from an autonomous action. Subject to
+      liability that cannot legally be excluded, SHUKE LABS's total liability for the add-on is
+      limited to the add-on fees paid in the 12 months before the event giving rise to the claim.
+    </p>
+  </section>
+
+  <section>
+    <h2 class="text-2xl font-bold text-ink">7. Versioning and acceptance</h2>
+    <p class="mt-3">
+      This Addendum is version <strong class="font-semibold text-ink">{versionId}</strong>. The
+      customer accepts the current version through the account control that records the version ID
+      and acceptance timestamp. A new version will be published at a new versioned URL and will
+      require a new acceptance; accepting an earlier version does not accept a later one. If the
+      customer has not accepted the current version, Customer oncall remains off and cannot be
+      enabled for that account.
+    </p>
+  </section>
+
+  <section>
+    <h2 class="text-2xl font-bold text-ink">8. Related documents</h2>
+    <p class="mt-3">
+      The latest <a class="text-accent underline" href="/legal/terms/">Terms of Service</a> and
+      <a class="text-accent underline" href="/legal/privacy/">Privacy Policy</a> apply alongside
+      this Addendum. The draft notice above remains in force until the legal review gate is cleared
+      and a reviewed version is published.
+    </p>
+  </section>
+</LegalLayout>
