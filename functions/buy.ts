@@ -1,12 +1,11 @@
 import {
-  LEMON_SQUEEZY_STORE_ID,
-  LEMON_SQUEEZY_VARIANT_ID,
+  POLAR_PRODUCT_ID,
   SUPPORT_EMAIL,
   priceQuote,
 } from '../src/config/pricing';
 
 interface PagesEnvironment {
-  LEMON_SQUEEZY_API_KEY?: string;
+  POLAR_ACCESS_TOKEN?: string;
   PRICE_LAUNCH_DATE?: string;
 }
 
@@ -15,15 +14,10 @@ interface BuyRequestContext {
 }
 
 interface CheckoutResponse {
-  data?: {
-    attributes?: {
-      url?: unknown;
-    };
-  };
+  url?: unknown;
 }
 
-const CHECKOUT_ENDPOINT = 'https://api.lemonsqueezy.com/v1/checkouts';
-const CHECKOUT_LIFETIME_MS = 24 * 60 * 60 * 1000;
+const CHECKOUT_ENDPOINT = 'https://api.polar.sh/v1/checkouts/';
 const NO_STORE = 'no-store';
 
 function errorResponse(status: number): Response {
@@ -47,7 +41,7 @@ function errorResponse(status: number): Response {
 }
 
 function checkoutUrl(body: unknown): string | null {
-  const url = (body as CheckoutResponse)?.data?.attributes?.url;
+  const url = (body as CheckoutResponse)?.url;
   if (typeof url !== 'string') {
     return null;
   }
@@ -61,9 +55,9 @@ function checkoutUrl(body: unknown): string | null {
 }
 
 export async function onRequestGet({ env }: BuyRequestContext): Promise<Response> {
-  const apiKey = env.LEMON_SQUEEZY_API_KEY?.trim();
+  const accessToken = env.POLAR_ACCESS_TOKEN?.trim();
   const launchDate = env.PRICE_LAUNCH_DATE?.trim();
-  if (!apiKey || !launchDate) {
+  if (!accessToken || !launchDate) {
     return errorResponse(500);
   }
 
@@ -76,23 +70,15 @@ export async function onRequestGet({ env }: BuyRequestContext): Promise<Response
   }
 
   const payload = {
-    data: {
-      type: 'checkouts',
-      attributes: {
-        custom_price: quote.price_cents,
-        product_options: {
-          enabled_variants: [Number(LEMON_SQUEEZY_VARIANT_ID)],
+    products: [POLAR_PRODUCT_ID],
+    prices: {
+      [POLAR_PRODUCT_ID]: [
+        {
+          amount_type: 'fixed',
+          price_amount: quote.price_cents,
+          price_currency: 'usd',
         },
-        expires_at: new Date(now.getTime() + CHECKOUT_LIFETIME_MS).toISOString(),
-      },
-      relationships: {
-        store: {
-          data: { type: 'stores', id: LEMON_SQUEEZY_STORE_ID },
-        },
-        variant: {
-          data: { type: 'variants', id: LEMON_SQUEEZY_VARIANT_ID },
-        },
-      },
+      ],
     },
   };
 
@@ -101,9 +87,8 @@ export async function onRequestGet({ env }: BuyRequestContext): Promise<Response
     response = await fetch(CHECKOUT_ENDPOINT, {
       method: 'POST',
       headers: {
-        Accept: 'application/vnd.api+json',
-        Authorization: `Bearer ${apiKey}`,
-        'Content-Type': 'application/vnd.api+json',
+        Authorization: `Bearer ${accessToken}`,
+        'Content-Type': 'application/json',
       },
       body: JSON.stringify(payload),
     });

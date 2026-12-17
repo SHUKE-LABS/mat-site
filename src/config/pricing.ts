@@ -3,8 +3,7 @@ export const PRICE_START_CENTS = 500;
 export const PRICE_STEP_CENTS = 100;
 export const PRICE_CAP_CENTS = 9999;
 
-export const LEMON_SQUEEZY_STORE_ID = '428237';
-export const LEMON_SQUEEZY_VARIANT_ID = '2064235';
+export const POLAR_PRODUCT_ID = 'e9dbd9f1-c71a-49b5-8d08-c345578e178e';
 export const SUPPORT_EMAIL = 'support@shukelabs.com';
 
 export interface PriceQuote {
