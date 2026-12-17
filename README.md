@@ -20,7 +20,7 @@ npm run build    # static build into dist/
 
 The production Pages environment supplies the checkout configuration:
 
-- `LEMON_SQUEEZY_API_KEY` — secret API key for creating checkouts.
+- `POLAR_ACCESS_TOKEN` — organization token with `checkouts:write` for creating checkouts.
 - `PRICE_LAUNCH_DATE` — the UTC launch date in `YYYY-MM-DD` form (for example, `2026-11-12`).
 
 Preview deployments intentionally do not receive these variables. Their `/buy` route shows the
