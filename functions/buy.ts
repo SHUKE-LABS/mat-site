@@ -20,6 +20,10 @@ interface CheckoutResponse {
 const CHECKOUT_ENDPOINT = 'https://api.polar.sh/v1/checkouts/';
 const NO_STORE = 'no-store';
 
+function logFailure(branch: string, details: Record<string, unknown> = {}): void {
+  console.error(JSON.stringify({ event: 'buy_failed', branch, ...details }));
+}
+
 function errorResponse(status: number): Response {
   const body = `<!doctype html>
 <html lang="en">
@@ -58,6 +62,7 @@ export async function onRequestGet({ env }: BuyRequestContext): Promise<Response
   const accessToken = env.POLAR_ACCESS_TOKEN?.trim();
   const launchDate = env.PRICE_LAUNCH_DATE?.trim();
   if (!accessToken || !launchDate) {
+    logFailure('config_missing');
     return errorResponse(500);
   }
 
@@ -66,6 +71,7 @@ export async function onRequestGet({ env }: BuyRequestContext): Promise<Response
   try {
     quote = priceQuote(now, launchDate);
   } catch {
+    logFailure('quote_failed');
     return errorResponse(500);
   }
 
@@ -93,10 +99,18 @@ export async function onRequestGet({ env }: BuyRequestContext): Promise<Response
       body: JSON.stringify(payload),
     });
   } catch {
+    logFailure('polar_fetch_failed');
     return errorResponse(502);
   }
 
   if (!response.ok) {
+    let body = '<unavailable>';
+    try {
+      body = (await response.text()).replaceAll(accessToken, '[redacted]').slice(0, 300);
+    } catch {
+      // Keep the placeholder while preserving the original 502 response.
+    }
+    logFailure('polar_non_2xx', { status: response.status, body });
     return errorResponse(502);
   }
 
@@ -104,11 +118,13 @@ export async function onRequestGet({ env }: BuyRequestContext): Promise<Response
   try {
     body = await response.json();
   } catch {
+    logFailure('polar_json_invalid');
     return errorResponse(502);
   }
 
   const url = checkoutUrl(body);
   if (!url) {
+    logFailure('checkout_url_invalid');
     return errorResponse(502);
   }
 

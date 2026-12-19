@@ -7,17 +7,36 @@ const env = {
   PRICE_LAUNCH_DATE: '2026-11-12',
 };
 
+type FailureLog = {
+  event: string;
+  branch: string;
+  status?: number;
+  body?: string;
+};
+
+function failureLog(errorSpy: ReturnType<typeof vi.spyOn>): FailureLog {
+  expect(errorSpy).toHaveBeenCalledTimes(1);
+  return JSON.parse(String(errorSpy.mock.calls[0]?.[0])) as FailureLog;
+}
+
+function loggedOutput(errorSpy: ReturnType<typeof vi.spyOn>): string {
+  return errorSpy.mock.calls.map((args: unknown[]) => args.map(String).join(' ')).join('\n');
+}
+
 describe('Pages Functions', () => {
   let fetchMock: ReturnType<typeof vi.fn>;
+  let errorSpy: ReturnType<typeof vi.spyOn>;
 
   beforeEach(() => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date('2026-11-12T00:00:00.000Z'));
     fetchMock = vi.fn();
     vi.stubGlobal('fetch', fetchMock);
+    errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
   });
 
   afterEach(() => {
+    vi.restoreAllMocks();
     vi.unstubAllGlobals();
     vi.useRealTimers();
   });
@@ -65,6 +84,7 @@ describe('Pages Functions', () => {
         ],
       },
     });
+    expect(errorSpy).not.toHaveBeenCalled();
   });
 
   it('shows the support page and makes no request when the access token is missing', async () => {
@@ -73,15 +93,80 @@ describe('Pages Functions', () => {
     expect(response.status).toBe(500);
     expect(await response.text()).toContain('support@shukelabs.com');
     expect(fetchMock).not.toHaveBeenCalled();
+    expect(failureLog(errorSpy)).toMatchObject({
+      event: 'buy_failed',
+      branch: 'config_missing',
+    });
   });
 
-  it('shows the support page when Polar rejects the checkout', async () => {
-    fetchMock.mockResolvedValue(new Response('upstream failure', { status: 500 }));
+  it('logs the Polar status and truncated body without the access token', async () => {
+    const polarBody = 'upstream failure '.repeat(30);
+    fetchMock.mockResolvedValue(new Response(polarBody, { status: 401 }));
 
     const response = await buy({ env });
 
     expect(response.status).toBe(502);
     expect(await response.text()).toContain('support@shukelabs.com');
+    expect(failureLog(errorSpy)).toEqual({
+      event: 'buy_failed',
+      branch: 'polar_non_2xx',
+      status: 401,
+      body: polarBody.slice(0, 300),
+    });
+    expect(loggedOutput(errorSpy)).not.toContain(env.POLAR_ACCESS_TOKEN);
+  });
+
+  it('logs a placeholder when the Polar error body cannot be read', async () => {
+    const polarResponse = {
+      ok: false,
+      status: 401,
+      text: vi.fn().mockRejectedValue(new Error('body read failed')),
+    } as unknown as Response;
+    fetchMock.mockResolvedValue(polarResponse);
+
+    const response = await buy({ env });
+
+    expect(response.status).toBe(502);
+    expect(failureLog(errorSpy)).toEqual({
+      event: 'buy_failed',
+      branch: 'polar_non_2xx',
+      status: 401,
+      body: '<unavailable>',
+    });
+  });
+
+  it('logs when pricing configuration is invalid', async () => {
+    const response = await buy({ env: { ...env, PRICE_LAUNCH_DATE: 'not-a-date' } });
+
+    expect(response.status).toBe(500);
+    expect(failureLog(errorSpy)).toMatchObject({
+      event: 'buy_failed',
+      branch: 'quote_failed',
+    });
+  });
+
+  it('logs when the Polar request throws', async () => {
+    fetchMock.mockRejectedValue(new Error('upstream unavailable'));
+
+    const response = await buy({ env });
+
+    expect(response.status).toBe(502);
+    expect(failureLog(errorSpy)).toMatchObject({
+      event: 'buy_failed',
+      branch: 'polar_fetch_failed',
+    });
+  });
+
+  it('logs when Polar returns invalid JSON', async () => {
+    fetchMock.mockResolvedValue(new Response('not json', { status: 201 }));
+
+    const response = await buy({ env });
+
+    expect(response.status).toBe(502);
+    expect(failureLog(errorSpy)).toMatchObject({
+      event: 'buy_failed',
+      branch: 'polar_json_invalid',
+    });
   });
 
   it('shows the support page when Polar returns a non-HTTPS checkout URL', async () => {
@@ -95,5 +180,9 @@ describe('Pages Functions', () => {
 
     expect(response.status).toBe(502);
     expect(await response.text()).toContain('support@shukelabs.com');
+    expect(failureLog(errorSpy)).toMatchObject({
+      event: 'buy_failed',
+      branch: 'checkout_url_invalid',
+    });
   });
 });
