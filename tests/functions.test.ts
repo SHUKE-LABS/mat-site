@@ -100,19 +100,21 @@ describe('Pages Functions', () => {
   });
 
   it('logs the Polar status and truncated body without the access token', async () => {
-    const polarBody = 'upstream failure '.repeat(30);
+    const polarBody = `${env.POLAR_ACCESS_TOKEN} ${'upstream failure '.repeat(30)}`;
     fetchMock.mockResolvedValue(new Response(polarBody, { status: 401 }));
 
     const response = await buy({ env });
 
     expect(response.status).toBe(502);
     expect(await response.text()).toContain('support@shukelabs.com');
-    expect(failureLog(errorSpy)).toEqual({
+    const log = failureLog(errorSpy);
+    expect(log).toEqual({
       event: 'buy_failed',
       branch: 'polar_non_2xx',
       status: 401,
-      body: polarBody.slice(0, 300),
+      body: polarBody.replaceAll(env.POLAR_ACCESS_TOKEN, '[redacted]').slice(0, 300),
     });
+    expect(log.body).toContain('[redacted]');
     expect(loggedOutput(errorSpy)).not.toContain(env.POLAR_ACCESS_TOKEN);
   });
 
