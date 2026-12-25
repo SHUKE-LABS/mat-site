@@ -1,0 +1,78 @@
+name: Mac Connector package
+
+# The published package must be the signed release build and must install on a
+# Mac that has never seen it.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - public/downloads/**
+      - public/_redirects
+      - .github/workflows/connector-package.yml
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  install:
+    runs-on: macos-15
+    timeout-minutes: 15
+    env:
+      # Apple's Developer ID G2 intermediate, which issued our certificate.
+      G2_SHA256: f16cd3c54c7f83cea4bf1a3e6a0819c8aaa8e4a1528fd144715f350643d2df3a
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.13"
+
+      - name: Find the package the stable address serves
+        run: |
+          target="$(awk '$1 == "/downloads/MAT-Connector.pkg" { print $2 }' public/_redirects)"
+          package="public$target"
+          test -f "$package"
+          version="$(basename "$package" | sed -E 's/^MAT-Connector-(.+)-arm64\.pkg$/\1/')"
+          echo "PACKAGE=$package" >> "$GITHUB_ENV"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Compare with the release digest
+        run: cd "$(dirname "$PACKAGE")" && shasum -a 256 -c "$(basename "$PACKAGE").sha256"
+
+      - name: Verify the signature and its chain
+        run: |
+          signature="$(pkgutil --check-signature "$PACKAGE")"
+          printf '%s\n' "$signature"
+          grep -Fq '1. Developer ID Installer: SHUKE LABS LIMITED (9KE8FSF9Z8)' <<<"$signature"
+          grep -Fq '2. Developer ID Certification Authority' <<<"$signature"
+          grep -Fq '3. Apple Root CA' <<<"$signature"
+          tr -d ' \n' <<<"$signature" | grep -Fiq "$G2_SHA256"
+          xcrun stapler validate "$PACKAGE"
+
+      - name: Install on this clean Mac
+        run: |
+          test "$(uname -m)" = arm64
+          if pkgutil --pkg-info com.shukelabs.mat.connector; then
+            echo "::error::This Mac already has the connector, so it proves nothing about a first install"
+            exit 1
+          fi
+          # The installer's preinstall check cannot see the tool cache.
+          sudo mkdir -p /usr/local/bin
+          sudo ln -sf "$(command -v node)" /usr/local/bin/node
+          sudo installer -pkg "$PACKAGE" -target /
+          pkgutil --pkg-info com.shukelabs.mat.connector | grep -Fx "version: $VERSION"
+          /usr/local/bin/mat-connector status
+
+      - name: Require Gatekeeper to accept a downloaded copy
+        run: |
+          spctl --status
+          copy="$RUNNER_TEMP/MAT-Connector.pkg"
+          cp "$PACKAGE" "$copy"
+          xattr -w com.apple.quarantine "0081;$(printf %x "$(date +%s)");Safari;" "$copy"
+          assessment="$(spctl -a -vv -t install "$copy" 2>&1)" || { printf '%s\n' "$assessment"; exit 1; }
+          printf '%s\n' "$assessment"
+          grep -Fq 'source=Notarized Developer ID' <<<"$assessment"

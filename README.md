@@ -16,6 +16,15 @@ npm test         # unit tests
 npm run build    # static build into dist/
 ```
 
+## Mac Connector download
+
+`/downloads/MAT-Connector.pkg` redirects to the current MAT Cloud Mac Connector.
+MAT Cloud links to that address, so keep it working. To publish a version, take
+the package and its `.sha256` file from the release run in `SHUKE-LABS/mat-cloud`,
+add both to `public/downloads/`, and change the target in `public/_redirects`.
+CI installs the package on a clean Mac and checks its digest, signature and
+notarization.
+
 ## Cloudflare Pages environment
 
 The production Pages environment supplies the checkout configuration:
