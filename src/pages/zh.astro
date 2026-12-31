@@ -1,0 +1,75 @@
+---
+// For readers of Chinese who come from a job at the front desk or by word of
+// mouth and have never used a coding agent: what it is, how the work is checked,
+// and where the English page takes over.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+const description = 'My AI Team 让几个 AI agent 像一个小组那样干活：一个写，另一个审，不过关就打回。';
+
+const steps = [
+  { name: '写成票', body: '先把要做什么写清楚，列出逐条可查的验收标准。票写不清，活儿就不开工。' },
+  { name: '先审做法', body: '动手之前，负责审的 agent 先看方案。方向错了，在这一步就拦下。' },
+  { name: '一个做', body: '负责做的 agent 按方案干，每一步都有记录。' },
+  { name: '另一个审', body: '审的和做的不是同一个。对着验收标准逐条看，不过就打回去重做。' },
+];
+---
+
+<BaseLayout title="中文介绍" description={description} lang="zh-CN">
+  <Nav />
+  <main class="flex-1">
+    <section class="mx-auto max-w-5xl px-6 pt-14 pb-16">
+      <p class="text-sm font-semibold tracking-wider text-muted">My AI Team</p>
+      <h1 class="mt-3 text-4xl sm:text-5xl font-bold leading-tight text-ink">一个写，一个审，你来拍板。</h1>
+      <p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
+        只用一个 AI，写得好不好全凭它自己说。My AI Team 让几个 agent
+        像一个小组那样干活，你定方向，它们分头去做，再互相把关。
+      </p>
+    </section>
+
+    <section class="border-y border-line bg-surface-soft">
+      <div class="mx-auto max-w-5xl px-6 py-14">
+        <h2 class="text-2xl font-bold text-ink">一件活儿怎么走完</h2>
+        <ol class="mt-8 max-w-3xl divide-y divide-line border-y border-line">
+          {
+            steps.map((step, i) => (
+              <li class="grid gap-1 py-5 sm:grid-cols-[10rem_1fr]">
+                <h3 class="text-lg font-semibold text-ink">
+                  <span class="mr-2 text-accent">{i + 1}</span>
+                  {step.name}
+                </h3>
+                <p class="leading-relaxed text-muted">{step.body}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-5xl px-6 py-14">
+      <h2 class="text-2xl font-bold text-ink">谁在用</h2>
+      <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
+        它本是给写软件的人做的：装在自己的电脑上，连着 GitHub 仓库，agent
+        自己领票、写代码、互审、合并，要你拿主意时发 Telegram 给你。SHUKE Labs
+        自己的软件就是这样做出来的。
+      </p>
+      <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
+        会用命令行的，可以买一份自己装。安装说明和文档目前是英文。
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a
+          href="/#plans"
+          class="inline-flex items-center rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
+          >看价钱（英文）</a
+        >
+        <a
+          href="https://mat-docs.shukelabs.com"
+          class="inline-flex items-center rounded-lg border border-line px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-surface-soft"
+          >看文档（英文）</a
+        >
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
