@@ -4,11 +4,13 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  lang?: string;
 }
 
 const {
   title,
   description = 'My AI Team runs structured AI-agent sessions against your GitHub repo: agents claim tickets, implement, open PRs, and merge them themselves.',
+  lang = 'en',
 } = Astro.props;
 
 const siteName = 'My AI Team';
@@ -18,7 +20,7 @@ const ogImage = new URL('/share-card.png', Astro.site).href;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
